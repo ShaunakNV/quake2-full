@@ -1632,6 +1632,53 @@ void ClientThink (edict_t *ent, usercmd_t *ucmd)
 		// perform a pmove
 		gi.Pmove (&pm);
 
+		vec3_t angles;
+		vec3_t fwd;
+		vec3_t right;
+		vec3_t wish;
+		vec3_t start;
+		vec3_t end;
+		trace_t tr;
+
+		if (pm.groundentity)
+		{
+			client->double_jump = 0;
+			ent->dash_count = 0;
+		}
+		else if (!pm.groundentity && (pm.cmd.upmove >= 10) && (!client->jump_down) && (client->double_jump <= 1))
+		{
+			pm.s.velocity[2] = 270 * 8;
+			client->double_jump++;
+		}
+		client->jump_down = (pm.cmd.upmove >= 10);
+
+		if (!pm.groundentity && (pm.cmd.upmove < 0))
+		{
+			pm.s.velocity[2] = -370 * 8;
+
+		}
+
+		if (!pm.groundentity && pm.s.velocity[2] < 0 && (ucmd->forwardmove || ucmd->sidemove)) {
+			VectorSet(angles, 0, pm.viewangles[YAW], 0);
+			AngleVectors(angles, fwd, right, NULL);
+			for (int i = 0; i < 3; i++) {
+				wish[i] = fwd[i] * ucmd->forwardmove + right[i] * ucmd->sidemove;
+			}
+			VectorNormalize(wish);
+			for (int i = 0; i < 3; i++) {
+				start[i] = pm.s.origin[i] * 0.125;
+			}
+			VectorMA(start, 8, wish, end);
+			tr = gi.trace(start, pm.mins, pm.maxs, end, ent, MASK_PLAYERSOLID);
+			if (!tr.startsolid && tr.fraction < 1.0 && tr.plane.normal[2] > -0.3 && tr.plane.normal[2] < 0.3)
+			{
+				pm.s.velocity[2] += (.8 * pm.s.gravity * ucmd->msec * 8 / 1000.0);
+				client->double_jump = 0;
+				ent->dash_count = 0;
+			}
+		}
+
+
 		// save results of pmove
 		client->ps.pmove = pm.s;
 		client->old_pmove = pm.s;

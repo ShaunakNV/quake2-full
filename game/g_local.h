@@ -959,6 +959,12 @@ struct gclient_s
 
 	edict_t		*chase_target;		// player we are chasing
 	qboolean	update_chase;		// need to update chase info?
+
+	//Modded variable
+	int double_jump;
+	qboolean jump_down;
+
+
 };
 
 
@@ -1109,5 +1115,8 @@ struct edict_s
 	// common data blocks
 	moveinfo_t		moveinfo;
 	monsterinfo_t	monsterinfo;
+
+	//modded variables
+	int dash_count;
 };
 
