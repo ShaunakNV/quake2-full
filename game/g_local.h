@@ -1117,6 +1117,7 @@ struct edict_s
 	monsterinfo_t	monsterinfo;
 
 	//modded variables
-	int dash_count;
+	int			dash_count;
+	int			broken;
 };
 

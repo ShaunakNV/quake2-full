@@ -907,7 +907,7 @@ void Cmd_Dash_f(edict_t* ent) {
 	AngleVectors(angles, fwd, NULL, NULL);
 
 	if (ent->dash_count == 0) {
-		VectorMA(ent->velocity, 350, fwd, ent->velocity);
+		VectorMA(ent->velocity, 400, fwd, ent->velocity);
 		ent->velocity[2] += 50;
 		ent->dash_count++;
 	}
@@ -941,6 +941,159 @@ void Cmd_Flash_f(edict_t* ent) {
 		ent->s.angles[YAW] = target[YAW];
 
 		gi.linkentity(ent);
+	}
+}
+
+void Cmd_Katana_f(edict_t* ent) {
+	vec3_t angles;
+	vec3_t fwd;
+	vec3_t start;
+	vec3_t end;
+	vec3_t target;
+	trace_t tr;
+
+	VectorCopy(ent->s.origin, start);
+	start[2] += ent->viewheight - 10;
+
+	VectorSet(angles, 0, ent->client->v_angle[YAW], 0);
+	AngleVectors(angles, fwd, NULL, NULL);
+	VectorNormalize2(fwd, angles);
+	VectorMA(start, 100, fwd, end);
+
+	tr = gi.trace(start, vec3_origin, vec3_origin, end, ent, MASK_SHOT);
+
+	if (tr.fraction < 1.0f && tr.ent && tr.ent != ent && tr.ent != g_edicts && tr.ent->takedamage) {
+		T_Damage(tr.ent, ent, ent, angles, tr.endpos, tr.plane.normal, 5, 0, 0, MOD_HIT);
+		gi.dprintf("katana hit\n");
+		gi.cprintf(ent, PRINT_HIGH, "damage: %d\n",5);
+	}
+}
+
+void Cmd_Spear_f(edict_t* ent) {
+	vec3_t angles;
+	vec3_t fwd;
+	vec3_t start;
+	vec3_t end;
+	trace_t tr;
+
+	VectorCopy(ent->s.origin, start);
+	start[2] += ent->viewheight - 10;
+
+	VectorSet(angles, 0, ent->client->v_angle[YAW], 0);
+	AngleVectors(angles, fwd, NULL, NULL);
+	VectorNormalize(fwd);
+	VectorMA(start, 100, fwd, end);
+
+	float forwardSpeed = DotProduct(ent->velocity, fwd);
+	int multiplier = (int)((forwardSpeed / 100.0f)+.5);
+
+	if (multiplier < 1) {
+		multiplier = 1;
+	}
+
+	int damage = 5 * multiplier;
+
+	tr = gi.trace(start, vec3_origin, vec3_origin, end, ent, MASK_SHOT);
+	if (tr.fraction < 1.0f && tr.ent &&
+		tr.ent != ent && tr.ent != g_edicts && tr.ent->takedamage) {
+
+		T_Damage(tr.ent, ent, ent, fwd, tr.endpos, tr.plane.normal, damage, 0, 0, MOD_HIT);
+
+		gi.cprintf(ent, PRINT_HIGH, "spear hit\n");
+		gi.cprintf(ent, PRINT_HIGH,"forward speed: %.1f damage: %d\n",forwardSpeed, damage);
+	}
+}
+
+void Cmd_Mace_f(edict_t* ent) {
+	vec3_t angles;
+	vec3_t fwd;
+	vec3_t start;
+	vec3_t end;
+	trace_t tr;
+
+	VectorCopy(ent->s.origin, start);
+	start[2] += ent->viewheight - 10;
+
+	VectorSet(angles, 0, ent->client->v_angle[YAW], 0);
+	AngleVectors(angles, fwd, NULL, NULL);
+	VectorNormalize(fwd);
+
+	VectorMA(start, 100, fwd, end);
+
+	float downwardSpeed = -ent->velocity[2];
+
+	int multiplier = (int)((downwardSpeed / 100.0f) + 0.5f);
+
+	if (multiplier < 1) {
+		multiplier = 1;
+	}
+
+	int damage = 5 * multiplier;
+
+	tr = gi.trace(start, vec3_origin, vec3_origin, end, ent, MASK_SHOT);
+
+	if (tr.fraction < 1.0f && tr.ent && tr.ent != ent && tr.ent != g_edicts && tr.ent->takedamage) {
+
+		T_Damage(tr.ent, ent, ent, fwd, tr.endpos, tr.plane.normal, damage, 0, 0, MOD_HIT);
+
+		gi.cprintf(ent, PRINT_HIGH, "mace hit\n");
+		gi.cprintf(ent, PRINT_HIGH,"downward speed: %.1f damage: %d\n", downwardSpeed, damage);
+	}
+}
+
+void Cmd_Knife_f(edict_t* ent) {
+	vec3_t angles;
+	vec3_t fwd;
+	vec3_t enemyAngles;
+	vec3_t enemyFwd;
+	vec3_t start;
+	vec3_t end;
+	vec3_t target;
+	trace_t tr;
+
+	VectorCopy(ent->s.origin, start);
+	start[2] += ent->viewheight - 10;
+
+	VectorSet(angles, 0, ent->client->v_angle[YAW], 0);
+	AngleVectors(angles, fwd, NULL, NULL);
+	VectorNormalize2(fwd, angles);
+	VectorMA(start, 100, fwd, end);
+
+	tr = gi.trace(start, vec3_origin, vec3_origin, end, ent, MASK_SHOT);
+
+	if (tr.fraction < 1.0f && tr.ent && tr.ent != ent && tr.ent != g_edicts && tr.ent->takedamage) {
+		VectorSet(enemyAngles, 0, tr.ent->client->v_angle[YAW], 0);
+		AngleVectors(enemyAngles, enemyFwd, NULL, NULL);
+		VectorNormalize(enemyFwd);
+
+		float cosSim = DotProduct(fwd, enemyFwd);
+		int damage = (int)((-cosSim + 1) * 5 + 5);
+		T_Damage(tr.ent, ent, ent, angles, tr.endpos, tr.plane.normal, damage, 0, 0, MOD_HIT);
+		gi.cprintf(ent, PRINT_HIGH, "mace hit\n");
+		gi.cprintf(ent, PRINT_HIGH, "downward speed: %.1f damage: %d\n", cosSim, damage);
+	}
+}
+void Cmd_Weapon_Breaker_f(edict_t* ent) {
+	vec3_t angles;
+	vec3_t fwd;
+	vec3_t start;
+	vec3_t end;
+	vec3_t target;
+	trace_t tr;
+
+	VectorCopy(ent->s.origin, start);
+	start[2] += ent->viewheight - 10;
+
+	VectorSet(angles, 0, ent->client->v_angle[YAW], 0);
+	AngleVectors(angles, fwd, NULL, NULL);
+	VectorNormalize2(fwd, angles);
+	VectorMA(start, 100, fwd, end);
+
+	tr = gi.trace(start, vec3_origin, vec3_origin, end, ent, MASK_SHOT);
+
+	if (tr.fraction < 1.0f && tr.ent && tr.ent != ent && tr.ent != g_edicts && tr.ent->takedamage) {
+		tr.ent->broken = 1;
+		gi.dprintf("weapon broken\n");
 	}
 }
 /*
@@ -1031,14 +1184,32 @@ void ClientCommand (edict_t *ent)
 	else if (Q_stricmp(cmd, "playerlist") == 0)
 		Cmd_PlayerList_f(ent);
 	else if (Q_stricmp(cmd, "dash") == 0) {
-		gi.dprintf("test");
 		gi.cprintf(ent, PRINT_HIGH, "test dash");
 		Cmd_Dash_f(ent);
 	}
 	else if (Q_stricmp(cmd, "flash") == 0) {
-		gi.dprintf("test");
 		gi.cprintf(ent, PRINT_HIGH, "test flash");
 		Cmd_Flash_f(ent);
+	}
+	else if (Q_stricmp(cmd, "katana") == 0) {
+		gi.cprintf(ent, PRINT_HIGH, "test katana\n");
+		Cmd_Katana_f(ent);
+	}
+	else if (Q_stricmp(cmd, "spear") == 0) {
+		gi.cprintf(ent, PRINT_HIGH, "test spear\n");
+		Cmd_Spear_f(ent);
+	}
+	else if (Q_stricmp(cmd, "mace") == 0) {
+		gi.cprintf(ent, PRINT_HIGH, "test mace\n");
+		Cmd_Mace_f(ent);
+	}
+	else if (Q_stricmp(cmd, "knife") == 0) {
+		gi.cprintf(ent, PRINT_HIGH, "test knife\n");
+		Cmd_Knife_f(ent);
+	}
+	else if (Q_stricmp(cmd, "weapon_breaker") == 0) {
+		gi.cprintf(ent, PRINT_HIGH, "test weapon_breaker\n");
+		Cmd_Weapon_Breaker_f(ent);
 	}
 	else	// anything that doesn't match a command will be a chat
 		Cmd_Say_f (ent, false, true);

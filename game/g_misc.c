@@ -1169,6 +1169,7 @@ void commander_body_drop (edict_t *self)
 
 void SP_monster_commander_body (edict_t *self)
 {
+	self->broken = 0;
 	self->movetype = MOVETYPE_NONE;
 	self->solid = SOLID_BBOX;
 	self->model = "models/monsters/commandr/tris.md2";
