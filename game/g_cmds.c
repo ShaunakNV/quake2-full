@@ -1062,15 +1062,15 @@ void Cmd_Knife_f(edict_t* ent) {
 	tr = gi.trace(start, vec3_origin, vec3_origin, end, ent, MASK_SHOT);
 
 	if (tr.fraction < 1.0f && tr.ent && tr.ent != ent && tr.ent != g_edicts && tr.ent->takedamage) {
-		VectorSet(enemyAngles, 0, tr.ent->client->v_angle[YAW], 0);
+		VectorSet(enemyAngles, 0, tr.ent->s.angles[YAW], 0);
 		AngleVectors(enemyAngles, enemyFwd, NULL, NULL);
 		VectorNormalize(enemyFwd);
 
 		float cosSim = DotProduct(fwd, enemyFwd);
-		int damage = (int)((-cosSim + 1) * 5 + 5);
+		int damage = (int)((cosSim + 1) * 5 + 5);
 		T_Damage(tr.ent, ent, ent, angles, tr.endpos, tr.plane.normal, damage, 0, 0, MOD_HIT);
-		gi.cprintf(ent, PRINT_HIGH, "mace hit\n");
-		gi.cprintf(ent, PRINT_HIGH, "downward speed: %.1f damage: %d\n", cosSim, damage);
+		gi.cprintf(ent, PRINT_HIGH, "knife hit\n");
+		gi.cprintf(ent, PRINT_HIGH, "cosine similarity: %.1f damage: %d\n", cosSim, damage);
 	}
 }
 void Cmd_Weapon_Breaker_f(edict_t* ent) {
