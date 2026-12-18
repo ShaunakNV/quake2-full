@@ -1,29 +1,35 @@
 
-This is the complete source code for Quake 2, version 3.19, buildable with
-visual C++ 6.0.  The linux version should be buildable, but we haven't
-tested it for the release.
+Quake 2 Ninja Mod
 
-The code is all licensed under the terms of the GPL (gnu public license).  
-You should read the entire license, but the gist of it is that you can do 
-anything you want with the code, including sell your new version.  The catch 
-is that if you distribute new binary versions, you are required to make the 
-entire source code available for free to everyone.
+--Install the Game--
 
-The primary intent of this release is for entertainment and educational 
-purposes, but the GPL does allow commercial exploitation if you obey the 
-full license.  If you want to do something commercial and you just can't bear 
-to have your source changes released, we could still negotiate a separate 
-license agreement (for $$$), but I would encourage you to just live with the 
-GPL.
+Create a separate mod folder in the Quake 2 folder
+Build the gamex86.dll from these files
+Copy the autoexec.cfg to the mod folder
+Run Quake 2 and enter "set game modFolderName" in console
 
-All of the Q2 data files remain copyrighted and licensed under the 
-original terms, so you cannot redistribute data from the original game, but if 
-you do a true total conversion, you can create a standalone game based on 
-this code.
+--Play the Game--
+Movement abilities:
+space+space - double jump
+space+c - slam
+e - dash
+q - flash step(teleport behind your enemies)
+wasd on a wall to wall slide
 
-Thanks to Robert Duffy for doing the grunt work of building this release.
+Basic weapons:
+1 - Katana(basic melee attack)
+2 - Spear(hit enemies with a high horizontal speed for damage boost)
+3 - Mace(hit enemies with a high falling speed for damage boost)
+4 - Knife(hit enemies from behind for damage boost)
+5 - Weapon Breaker(break the enemies weapon)
 
-John Carmack
-Id Software
+Special abilities:
+F - Life steal
+G - Force push
+H - Force pull
+J - Force freeze
+K - Force manipulation(get enemies to turn on eachother)
 
-
+Perks:
+Kill enemies and earn perks that improve your stats
+Strength perk, force strength perk, dash perk, jump perk, invulnerability perk
