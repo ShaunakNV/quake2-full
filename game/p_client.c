@@ -1096,7 +1096,7 @@ a deathmatch.
 */
 void PutClientInServer (edict_t *ent)
 {
-	ent->mod_target = NULL;
+
 
 	vec3_t	mins = {-16, -16, -24};
 	vec3_t	maxs = {16, 16, 32};
@@ -1114,6 +1114,19 @@ void PutClientInServer (edict_t *ent)
 
 	index = ent-g_edicts-1;
 	client = ent->client;
+
+
+	ent->mod_target = NULL;
+	client->strength = 1.0f;
+	client->strength_time = 0.0f;
+	client->force_strength = 1.0f;
+	client->force_strength_time = 0.0f;
+	client->max_dash = 1.0f;
+	client->max_dash_time = 0.0f;
+	client->max_jump = 1.0f;
+	client->max_jump_time = 0.0f;
+	client->invulnerability_time = 0.0f;
+	
 
 	// deathmatch wipes most client data every spawn
 	if (deathmatch->value)
@@ -1579,6 +1592,37 @@ void ClientThink (edict_t *ent, usercmd_t *ucmd)
 	level.current_entity = ent;
 	client = ent->client;
 
+
+	if (ent->client && ent->client->strength > 1.0f && level.time >= ent->client->strength_time)
+	{
+		ent->client->strength = 1.0f;
+		ent->client->strength_time = 0.0f;
+		//gi.cprintf(ent, PRINT_HIGH, "Strength: 1.0\n");
+	}
+	if (ent->client && ent->client->force_strength > 1.0f && level.time >= ent->client->force_strength_time)
+	{
+		ent->client->force_strength = 1.0f;
+		ent->client->force_strength_time = 0.0f;
+		//gi.cprintf(ent, PRINT_HIGH, "Strength: 1.0\n");
+	}
+	if (ent->client && ent->client->max_dash > 1.0f && level.time >= ent->client->max_dash_time)
+	{
+		ent->client->max_dash = 1.0f;
+		ent->client->max_dash_time = 0.0f;
+		//gi.cprintf(ent, PRINT_HIGH, "Strength: 1.0\n");
+	}
+	if (ent->client && ent->client->max_jump > 1.0f && level.time >= ent->client->max_jump_time)
+	{
+		ent->client->max_jump = 1.0f;
+		ent->client->max_jump_time = 0.0f;
+		//gi.cprintf(ent, PRINT_HIGH, "Strength: 1.0\n");
+	}
+	if (ent->client && level.time < client->invulnerability_time)
+	{
+		ent->health = 100;
+		//gi.cprintf(ent, PRINT_HIGH, "Strength: 1.0\n");
+	}
+
 	if (level.intermissiontime)
 	{
 		client->ps.pmove.pm_type = PM_FREEZE;
@@ -1630,7 +1674,6 @@ void ClientThink (edict_t *ent, usercmd_t *ucmd)
 
 		pm.trace = PM_trace;	// adds default parms
 		pm.pointcontents = gi.pointcontents;
-
 		// perform a pmove
 		gi.Pmove (&pm);
 
@@ -1641,7 +1684,7 @@ void ClientThink (edict_t *ent, usercmd_t *ucmd)
 		vec3_t start;
 		vec3_t end;
 		trace_t tr;
-
+		
 		if (pm.groundentity)
 		{
 			client->double_jump = 0;
@@ -1649,7 +1692,7 @@ void ClientThink (edict_t *ent, usercmd_t *ucmd)
 		}
 		else if (!pm.groundentity && (pm.cmd.upmove >= 10) && (!client->jump_down) && (client->double_jump <= 1))
 		{
-			pm.s.velocity[2] = 270 * 8;
+			pm.s.velocity[2] = 270 * 8 * (int)(client->max_jump);
 			client->double_jump++;
 		}
 		client->jump_down = (pm.cmd.upmove >= 10);

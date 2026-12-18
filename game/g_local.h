@@ -965,6 +965,19 @@ struct gclient_s
 	qboolean jump_down;
 
 
+	float			strength;
+	float		strength_time;
+
+	float			force_strength;
+	float		force_strength_time;
+
+	float			max_dash;
+	float		max_dash_time;
+
+	float			max_jump;
+	float		max_jump_time;
+
+	float		invulnerability_time;
 };
 
 

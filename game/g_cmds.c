@@ -902,13 +902,12 @@ void Cmd_PlayerList_f(edict_t *ent)
 void Cmd_Dash_f(edict_t* ent) {
 	vec3_t angles;
 	vec3_t fwd;
-
+	float multiply = ent->client->max_dash;
 	VectorSet(angles, 0, ent->client->v_angle[YAW], 0);
 	AngleVectors(angles, fwd, NULL, NULL);
-
-	if (ent->dash_count == 0) {
-		VectorMA(ent->velocity, 400, fwd, ent->velocity);
-		ent->velocity[2] += 50;
+	if (ent->dash_count < 1) {
+		VectorMA(ent->velocity, multiply * 400, fwd, ent->velocity);
+		ent->velocity[2] += 50 * multiply;
 		ent->dash_count++;
 	}
 }
@@ -961,11 +960,11 @@ void Cmd_Katana_f(edict_t* ent) {
 	VectorMA(start, 100, fwd, end);
 
 	tr = gi.trace(start, vec3_origin, vec3_origin, end, ent, MASK_SHOT);
-
+	int damage = 5 * ent->client->strength;
 	if (tr.fraction < 1.0f && tr.ent && tr.ent != ent && tr.ent != g_edicts && tr.ent->takedamage) {
-		T_Damage(tr.ent, ent, ent, angles, tr.endpos, tr.plane.normal, 5, 0, 0, MOD_HIT);
+		T_Damage(tr.ent, ent, ent, angles, tr.endpos, tr.plane.normal, damage, 0, 0, MOD_HIT);
 		gi.dprintf("katana hit\n");
-		gi.cprintf(ent, PRINT_HIGH, "damage: %d\n",5);
+		gi.cprintf(ent, PRINT_HIGH, "damage: %d\n",damage);
 	}
 }
 
@@ -991,7 +990,7 @@ void Cmd_Spear_f(edict_t* ent) {
 		multiplier = 1;
 	}
 
-	int damage = 5 * multiplier;
+	int damage = 5 * multiplier * ent->client->strength;
 
 	tr = gi.trace(start, vec3_origin, vec3_origin, end, ent, MASK_SHOT);
 	if (tr.fraction < 1.0f && tr.ent &&
@@ -1028,7 +1027,7 @@ void Cmd_Mace_f(edict_t* ent) {
 		multiplier = 1;
 	}
 
-	int damage = 5 * multiplier;
+	int damage = 5 * multiplier * ent->client->strength;
 
 	tr = gi.trace(start, vec3_origin, vec3_origin, end, ent, MASK_SHOT);
 
@@ -1067,7 +1066,7 @@ void Cmd_Knife_f(edict_t* ent) {
 		VectorNormalize(enemyFwd);
 
 		float cosSim = DotProduct(fwd, enemyFwd);
-		int damage = (int)((cosSim + 1) * 5 + 5);
+		int damage = (int)((cosSim + 1) * 5 + 5) * ent->client->strength;
 		T_Damage(tr.ent, ent, ent, angles, tr.endpos, tr.plane.normal, damage, 0, 0, MOD_HIT);
 		gi.cprintf(ent, PRINT_HIGH, "knife hit\n");
 		gi.cprintf(ent, PRINT_HIGH, "cosine similarity: %.1f damage: %d\n", cosSim, damage);
@@ -1141,10 +1140,12 @@ void Cmd_Force_Push_f(edict_t* ent) {
 	VectorMA(start, 400, fwd, end);
 
 	tr = gi.trace(start, vec3_origin, vec3_origin, end, ent, MASK_SHOT);
+	float perk_multi = ent->client->force_strength;
 
 	if (tr.fraction < 1.0f && tr.ent && tr.ent != ent && tr.ent != g_edicts && tr.ent->takedamage) {
-		VectorMA(tr.ent->velocity, 250, angles, tr.ent->velocity);
-		tr.ent->velocity[2] += 100;
+		VectorMA(tr.ent->velocity, 250 * perk_multi * 2 , angles, tr.ent->velocity);
+		tr.ent->velocity[2] += 100 * perk_multi;
+		gi.cprintf(ent, PRINT_HIGH, "%f\n",perk_multi);
 		gi.cprintf(ent, PRINT_HIGH, "Force Push\n");
 	}
 }
@@ -1166,10 +1167,11 @@ void Cmd_Force_Pull_f(edict_t* ent) {
 	VectorMA(start, 400, fwd, end);
 
 	tr = gi.trace(start, vec3_origin, vec3_origin, end, ent, MASK_SHOT);
-
+	float perk_multi = ent->client->force_strength;
 	if (tr.fraction < 1.0f && tr.ent && tr.ent != ent && tr.ent != g_edicts && tr.ent->takedamage) {
-		VectorMA(tr.ent->velocity, -250, angles, tr.ent->velocity);
-		tr.ent->velocity[2] += 100;
+		VectorMA(tr.ent->velocity, -250 * perk_multi * 2, angles, tr.ent->velocity);
+		tr.ent->velocity[2] += 100 * perk_multi;
+		gi.cprintf(ent, PRINT_HIGH, "%f\n", perk_multi);
 		gi.cprintf(ent, PRINT_HIGH, "Force Pull\n");
 	}
 }
@@ -1230,6 +1232,14 @@ void Cmd_Manipulate_f(edict_t* ent) {
 			gi.cprintf(ent, PRINT_HIGH, "Enemy Manipulated\n");
 
 		}
+
+}
+
+void Cmd_Initialize_f(edict_t* ent) {
+	ent->client->strength = 1.0f;
+	ent->client->force_strength = 1.0f;
+	ent->client->max_dash = 1.0f;
+	ent->client->max_jump = 1.0f;
 
 }
 /*
@@ -1366,6 +1376,10 @@ void ClientCommand (edict_t *ent)
 	else if (Q_stricmp(cmd, "manipulate") == 0) {
 		gi.cprintf(ent, PRINT_HIGH, "manipulate\n");
 		Cmd_Manipulate_f(ent);
+	}
+	else if (Q_stricmp(cmd, "initialize") == 0) {
+		gi.cprintf(ent, PRINT_HIGH, "initialize\n");
+		Cmd_Initialize_f(ent);
 	}
 	else	// anything that doesn't match a command will be a chat
 		Cmd_Say_f (ent, false, true);

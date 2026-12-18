@@ -1129,6 +1129,78 @@ void SpawnItem (edict_t *ent, gitem_t *item)
 		gi.modelindex (ent->model);
 }
 
+//modded perks
+
+qboolean Pickup_Strength_Perk(edict_t* ent, edict_t* other)
+{
+	if (!other || !other->client)
+		return false;
+
+	if (ent->classname && strcmp(ent->classname, "item_perk_strength") == 0)
+	{
+		other->client->strength = 2.0f;
+		other->client->strength_time = level.time + 30.0f;
+		//gi.cprintf(other, PRINT_HIGH, "Strength: %.1f\n", other->client->strength);
+		return true;
+	}
+	return false;
+}
+
+qboolean Pickup_Force_Strength_Perk(edict_t* ent, edict_t* other)
+{
+	if (!other || !other->client)
+		return false;
+
+	if (ent->classname && strcmp(ent->classname, "item_perk_force_strength") == 0)
+	{
+		other->client->force_strength = 2.0f;
+		other->client->force_strength_time = level.time + 30.0f;
+		//gi.cprintf(other, PRINT_HIGH, "Strength: %.1f\n", other->client->strength);
+		return true;
+	}
+	return false;
+}
+qboolean Pickup_Dash_Perk(edict_t* ent, edict_t* other)
+{
+	if (!other || !other->client)
+		return false;
+
+	if (ent->classname && strcmp(ent->classname, "item_perk_dash") == 0)
+	{
+		other->client->force_strength = 2.0f;
+		other->client->force_strength_time = level.time + 30.0f;
+		//gi.cprintf(other, PRINT_HIGH, "Strength: %.1f\n", other->client->strength);
+		return true;
+	}
+	return false;
+}
+qboolean Pickup_Jump_Perk(edict_t* ent, edict_t* other)
+{
+	if (!other || !other->client)
+		return false;
+
+	if (ent->classname && strcmp(ent->classname, "item_perk_jump") == 0)
+	{
+		other->client->force_strength = 2.0f;
+		other->client->force_strength_time = level.time + 30.0f;
+		//gi.cprintf(other, PRINT_HIGH, "Strength: %.1f\n", other->client->strength);
+		return true;
+	}
+	return false;
+}
+qboolean Pickup_Invulnerability_Perk(edict_t* ent, edict_t* other)
+{
+	if (!other || !other->client)
+		return false;
+
+	if (ent->classname && strcmp(ent->classname, "item_perk_invulnerability") == 0)
+	{
+		other->client->invulnerability_time = level.time + 30.0f;
+		//gi.cprintf(other, PRINT_HIGH, "Strength: %.1f\n", other->client->strength);
+		return true;
+	}
+	return false;
+}
 //======================================================================
 
 gitem_t	itemlist[] = 
@@ -2110,7 +2182,111 @@ tank commander's head
 		0,
 /* precache */ "items/s_health.wav items/n_health.wav items/l_health.wav items/m_health.wav"
 	},
-
+	/* strength perk */
+	{
+		"item_perk_strength",
+		Pickup_Strength_Perk,
+		NULL,
+		Drop_General,
+		NULL, 
+		"items/pkup.wav",
+		"models/items/keys/target/tris.md2", EF_ROTATE,
+		NULL,
+		/* icon */		"i_health",
+		/* pickup */	"Strength",  
+		/* width */		3,
+		0,                 
+		NULL,
+		IT_POWERUP,
+		0,
+		NULL,
+		0,
+/* precache */ "items/damage.wav"
+	},
+	/* force strength perk */
+	{
+		"item_perk_force_strength",
+		Pickup_Force_Strength_Perk,
+		NULL,
+		Drop_General,
+		NULL,
+		"items/pkup.wav",
+		"models/items/keys/red_key/tris.md2", EF_ROTATE,
+		NULL,
+		/* icon */		"i_health",
+		/* pickup */	"Force Strength",
+		/* width */		3,
+		0,
+		NULL,
+		IT_POWERUP,
+		0,
+		NULL,
+		0,
+		/* precache */ "items/damage.wav"
+	},
+	/* max dash perk */
+	{
+		"item_perk_dash",
+		Pickup_Dash_Perk,
+		NULL,
+		Drop_General,
+		NULL,
+		"items/pkup.wav",
+		"models/items/keys/pyramid/tris.md2", EF_ROTATE,
+		NULL,
+		/* icon */		"i_health",
+		/* pickup */	"Dash",
+		/* width */		3,
+		0,
+		NULL,
+		IT_POWERUP,
+		0,
+		NULL,
+		0,
+		/* precache */ "items/damage.wav"
+	},
+	/* max jump perk */
+	{
+		"item_perk_jump",
+		Pickup_Jump_Perk,
+		NULL,
+		Drop_General,
+		NULL,
+		"items/pkup.wav",
+		"models/items/keys/key/tris.md2", EF_ROTATE,
+		NULL,
+		/* icon */		"i_health",
+		/* pickup */	"Jump",
+		/* width */		3,
+		0,
+		NULL,
+		IT_POWERUP,
+		0,
+		NULL,
+		0,
+		/* precache */ "items/damage.wav"
+	},
+	/* invulnerability perk */
+	{
+		"item_perk_invulnerability",
+		Pickup_Invulnerability_Perk,
+		NULL,
+		Drop_General,
+		NULL,
+		"items/pkup.wav",
+		"models/items/keys/pass/tris.md2", EF_ROTATE,
+		NULL,
+		/* icon */		"i_health",
+		/* pickup */	"Jump",
+		/* width */		3,
+		0,
+		NULL,
+		IT_POWERUP,
+		0,
+		NULL,
+		0,
+		/* precache */ "items/damage.wav"
+	},
 	// end of list marker
 	{NULL}
 };

@@ -91,6 +91,33 @@ Killed
 */
 void Killed (edict_t *targ, edict_t *inflictor, edict_t *attacker, int damage, vec3_t point)
 {
+	if ((targ->svflags & SVF_MONSTER) && random() < 0.75f)
+	{
+
+		const char* perk_classname = NULL;
+		float perk_pick = random();
+		if (perk_pick < 0.2f)
+			perk_classname = "item_perk_strength";
+		else if (perk_pick < 0.4f)
+			perk_classname = "item_perk_force_strength";
+		else if (perk_pick < 0.6f)
+			perk_classname = "item_perk_dash";
+		else if (perk_pick < 0.8f)
+			perk_classname = "item_perk_invulnerability";
+		else
+			perk_classname = "item_perk_jump";
+
+		gitem_t* it = FindItemByClassname((char*)perk_classname);
+		if (it)
+		{
+			PrecacheItem(it);
+			Drop_Item(targ, it);
+		}
+
+
+	}
+
+	
 	if (targ->health < -999)
 		targ->health = -999;
 
