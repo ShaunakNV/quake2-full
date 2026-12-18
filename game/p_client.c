@@ -1311,7 +1311,7 @@ to be placed into the game.  This will happen every level load.
 void ClientBegin (edict_t *ent)
 {
 	int		i;
-
+	
 	ent->client = game.clients + (ent - g_edicts - 1);
 
 	if (deathmatch->value)
@@ -1340,6 +1340,7 @@ void ClientBegin (edict_t *ent)
 		ent->classname = "player";
 		InitClientResp (ent->client);
 		PutClientInServer (ent);
+		ent->client->welcome_time = level.time + 15;
 	}
 
 	if (level.intermissiontime)

@@ -736,6 +736,12 @@ char *single_statusbar =
 "	yt 50 "
 "	string2 \"INVULNERABLE\"  "
 "endif "
+
+//welcome
+"if 23 "
+"	xv 48 yv 60 string2 \"Welcome to Quake 2 Ninja Mod\" "
+"	xv 92 yv 72 string2 \"Press F1 for help\" "
+"endif "
 ;
 
 char *dm_statusbar =

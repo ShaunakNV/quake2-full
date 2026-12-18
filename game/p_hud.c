@@ -530,6 +530,7 @@ void G_SetStats (edict_t *ent)
 	ent->client->ps.stats[20] = (level.time < ent->client->max_dash_time) ? 1 : 0;
 	ent->client->ps.stats[21] = (level.time < ent->client->max_jump_time) ? 1 : 0;
 	ent->client->ps.stats[22] = (level.time < ent->client->invulnerability_time) ? 1 : 0;
+	ent->client->ps.stats[23] = (level.time < ent->client->welcome_time) ? 1 : 0;
 
 }
 

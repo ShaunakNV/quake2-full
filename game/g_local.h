@@ -978,6 +978,8 @@ struct gclient_s
 	float		max_jump_time;
 
 	float		invulnerability_time;
+
+	float		welcome_time;
 };
 
 
