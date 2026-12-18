@@ -428,6 +428,9 @@ void M_MoveFrame (edict_t *self)
 
 void monster_think (edict_t *self)
 {
+	if (self->frozen == 1) {
+		return;
+	}
 	M_MoveFrame (self);
 	if (self->linkcount != self->monsterinfo.linkcount)
 	{
@@ -544,6 +547,7 @@ void monster_death_use (edict_t *self)
 qboolean monster_start (edict_t *self)
 {
 	self->broken = 0;
+	self->frozen = 0;
 
 	if (deathmatch->value)
 	{

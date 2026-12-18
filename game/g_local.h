@@ -1119,5 +1119,7 @@ struct edict_s
 	//modded variables
 	int			dash_count;
 	int			broken;
+	int			frozen;
+	edict_t		*mod_target;
 };
 

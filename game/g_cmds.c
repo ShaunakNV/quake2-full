@@ -1093,8 +1093,144 @@ void Cmd_Weapon_Breaker_f(edict_t* ent) {
 
 	if (tr.fraction < 1.0f && tr.ent && tr.ent != ent && tr.ent != g_edicts && tr.ent->takedamage) {
 		tr.ent->broken = 1;
-		gi.dprintf("weapon broken\n");
+		gi.cprintf(ent, PRINT_HIGH, "weapon broken\n");
 	}
+}
+
+void Cmd_Life_Steal_f(edict_t* ent) {
+	vec3_t angles;
+	vec3_t fwd;
+	vec3_t start;
+	vec3_t end;
+	vec3_t target;
+	trace_t tr;
+	int heal;
+
+	VectorCopy(ent->s.origin, start);
+	start[2] += ent->viewheight - 10;
+
+	VectorSet(angles, 0, ent->client->v_angle[YAW], 0);
+	AngleVectors(angles, fwd, NULL, NULL);
+	VectorNormalize2(fwd, angles);
+	VectorMA(start, 400, fwd, end);
+
+	tr = gi.trace(start, vec3_origin, vec3_origin, end, ent, MASK_SHOT);
+
+	if (tr.fraction < 1.0f && tr.ent && tr.ent != ent && tr.ent != g_edicts && tr.ent->takedamage) {
+		T_Damage(tr.ent, ent, ent, angles, tr.endpos, tr.plane.normal, 1, 0, 0, MOD_HIT);
+		heal = (100 > (ent->health + 5) ? 100 : (ent->health + 5));
+		ent->health = heal;
+		gi.cprintf(ent, PRINT_HIGH, "Life Stolen\n");
+	}
+}
+
+void Cmd_Force_Push_f(edict_t* ent) {
+	vec3_t angles;
+	vec3_t fwd;
+	vec3_t start;
+	vec3_t end;
+	vec3_t target;
+	trace_t tr;
+
+	VectorCopy(ent->s.origin, start);
+	start[2] += ent->viewheight - 10;
+
+	VectorSet(angles, 0, ent->client->v_angle[YAW], 0);
+	AngleVectors(angles, fwd, NULL, NULL);
+	VectorNormalize2(fwd, angles);
+	VectorMA(start, 400, fwd, end);
+
+	tr = gi.trace(start, vec3_origin, vec3_origin, end, ent, MASK_SHOT);
+
+	if (tr.fraction < 1.0f && tr.ent && tr.ent != ent && tr.ent != g_edicts && tr.ent->takedamage) {
+		VectorMA(tr.ent->velocity, 250, angles, tr.ent->velocity);
+		tr.ent->velocity[2] += 100;
+		gi.cprintf(ent, PRINT_HIGH, "Force Push\n");
+	}
+}
+
+void Cmd_Force_Pull_f(edict_t* ent) {
+	vec3_t angles;
+	vec3_t fwd;
+	vec3_t start;
+	vec3_t end;
+	vec3_t target;
+	trace_t tr;
+
+	VectorCopy(ent->s.origin, start);
+	start[2] += ent->viewheight - 10;
+
+	VectorSet(angles, 0, ent->client->v_angle[YAW], 0);
+	AngleVectors(angles, fwd, NULL, NULL);
+	VectorNormalize2(fwd, angles);
+	VectorMA(start, 400, fwd, end);
+
+	tr = gi.trace(start, vec3_origin, vec3_origin, end, ent, MASK_SHOT);
+
+	if (tr.fraction < 1.0f && tr.ent && tr.ent != ent && tr.ent != g_edicts && tr.ent->takedamage) {
+		VectorMA(tr.ent->velocity, -250, angles, tr.ent->velocity);
+		tr.ent->velocity[2] += 100;
+		gi.cprintf(ent, PRINT_HIGH, "Force Pull\n");
+	}
+}
+
+void Cmd_Force_Slow_f(edict_t* ent) {
+	vec3_t angles;
+	vec3_t fwd;
+	vec3_t start;
+	vec3_t end;
+	vec3_t target;
+	trace_t tr;
+
+	VectorCopy(ent->s.origin, start);
+	start[2] += ent->viewheight - 10;
+
+	VectorSet(angles, 0, ent->client->v_angle[YAW], 0);
+	AngleVectors(angles, fwd, NULL, NULL);
+	VectorNormalize2(fwd, angles);
+	VectorMA(start, 400, fwd, end);
+
+	tr = gi.trace(start, vec3_origin, vec3_origin, end, ent, MASK_SHOT);
+
+	if (tr.fraction < 1.0f && tr.ent && tr.ent != ent && tr.ent != g_edicts && tr.ent->takedamage) {
+		tr.ent->frozen = 1;
+		gi.cprintf(ent, PRINT_HIGH, "Force Slow\n");
+	}
+}
+
+void Cmd_Manipulate_f(edict_t* ent) {
+	vec3_t angles;
+	vec3_t fwd;
+	vec3_t start;
+	vec3_t end;
+	vec3_t target;
+	trace_t tr;
+
+	VectorCopy(ent->s.origin, start);
+	start[2] += ent->viewheight - 10;
+
+	VectorSet(angles, 0, ent->client->v_angle[YAW], 0);
+	AngleVectors(angles, fwd, NULL, NULL);
+	VectorNormalize2(fwd, angles);
+	VectorMA(start, 400, fwd, end);
+
+	tr = gi.trace(start, vec3_origin, vec3_origin, end, ent, MASK_SHOT);
+
+	if (tr.fraction < 1.0f && tr.ent && tr.ent != ent && tr.ent != g_edicts && tr.ent->takedamage)
+
+		if (!ent->mod_target) {
+			ent->mod_target = tr.ent;
+			gi.cprintf(ent, PRINT_HIGH, "Target Set\n");
+		}
+
+		else if (ent->mod_target != tr.ent) {
+			tr.ent->enemy = ent->mod_target;
+			FoundTarget(tr.ent);
+			ent->mod_target = NULL;
+			gi.cprintf(ent, PRINT_HIGH, "Enemy Manipulated\n");
+
+		}
+
 }
 /*
 =================
@@ -1210,6 +1346,26 @@ void ClientCommand (edict_t *ent)
 	else if (Q_stricmp(cmd, "weapon_breaker") == 0) {
 		gi.cprintf(ent, PRINT_HIGH, "test weapon_breaker\n");
 		Cmd_Weapon_Breaker_f(ent);
+	}
+	else if (Q_stricmp(cmd, "life_steal") == 0) {
+		gi.cprintf(ent, PRINT_HIGH, "life_steal\n");
+		Cmd_Life_Steal_f(ent);
+	}
+	else if (Q_stricmp(cmd, "force_push") == 0) {
+		gi.cprintf(ent, PRINT_HIGH, "force_push\n");
+		Cmd_Force_Push_f(ent);
+	}
+	else if (Q_stricmp(cmd, "force_pull") == 0) {
+		gi.cprintf(ent, PRINT_HIGH, "force_pull\n");
+		Cmd_Force_Pull_f(ent);
+	}
+	else if (Q_stricmp(cmd, "force_slow") == 0) {
+		gi.cprintf(ent, PRINT_HIGH, "force_slow\n");
+		Cmd_Force_Slow_f(ent);
+	}
+	else if (Q_stricmp(cmd, "manipulate") == 0) {
+		gi.cprintf(ent, PRINT_HIGH, "manipulate\n");
+		Cmd_Manipulate_f(ent);
 	}
 	else	// anything that doesn't match a command will be a chat
 		Cmd_Say_f (ent, false, true);

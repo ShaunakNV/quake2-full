@@ -1096,6 +1096,8 @@ a deathmatch.
 */
 void PutClientInServer (edict_t *ent)
 {
+	ent->mod_target = NULL;
+
 	vec3_t	mins = {-16, -16, -24};
 	vec3_t	maxs = {16, 16, 32};
 	int		index;
