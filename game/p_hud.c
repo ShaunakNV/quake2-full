@@ -520,6 +520,12 @@ void G_SetStats (edict_t *ent)
 		ent->client->ps.stats[STAT_HELPICON] = 0;
 
 	ent->client->ps.stats[STAT_SPECTATOR] = 0;
+	ent->client->ps.stats[18] = (level.time < ent->client->strength_time) ? 1 : 0;
+	ent->client->ps.stats[19] = (level.time < ent->client->force_strength_time) ? 1 : 0;
+	ent->client->ps.stats[20] = (level.time < ent->client->max_dash_time) ? 1 : 0;
+	ent->client->ps.stats[21] = (level.time < ent->client->max_jump_time) ? 1 : 0;
+	ent->client->ps.stats[22] = (level.time < ent->client->invulnerability_time) ? 1 : 0;
+
 }
 
 /*

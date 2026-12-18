@@ -701,6 +701,41 @@ char *single_statusbar =
 "	xv	148 "
 "	pic	11 "
 "endif "
+// modded stuff
+// strength
+"if 18 "
+"	xl 10 "
+"	yt 10 "
+"	string2 \"STRENGTH BOOST\"  "
+"endif "
+
+// force
+"if 19 "
+"	xl 10 "
+"	yt 20 "
+"	string2 \"FORCE BOOST\"  "
+"endif "
+
+//dash
+"if 20 "
+"	xl 10 "
+"	yt 30 "
+"	string2 \"DASH BOOST\"  "
+"endif "
+
+//jump
+"if 21 "
+"	xl 10 "
+"	yt 40 "
+"	string2 \"JUMP BOOST\"  "
+"endif "
+
+//invulnerable
+"if 22 "
+"	xl 10 "
+"	yt 50 "
+"	string2 \"INVULNERABLE\"  "
+"endif "
 ;
 
 char *dm_statusbar =
@@ -767,18 +802,18 @@ char *dm_statusbar =
 
 // spectator
 "if 17 "
-  "xv 0 "
-  "yb -58 "
-  "string2 \"SPECTATOR MODE\" "
+"xv 0 "
+"yb -58 "
+"string2 \"SPECTATOR MODE\" "
 "endif "
 
 // chase camera
 "if 16 "
-  "xv 0 "
-  "yb -68 "
-  "string \"Chasing\" "
-  "xv 64 "
-  "stat_string 16 "
+"xv 0 "
+"yb -68 "
+"string \"Chasing\" "
+"xv 64 "
+"stat_string 16 "
 "endif "
 ;
 

@@ -1167,8 +1167,8 @@ qboolean Pickup_Dash_Perk(edict_t* ent, edict_t* other)
 
 	if (ent->classname && strcmp(ent->classname, "item_perk_dash") == 0)
 	{
-		other->client->force_strength = 2.0f;
-		other->client->force_strength_time = level.time + 30.0f;
+		other->client->max_dash = 2.0f;
+		other->client->max_dash_time = level.time + 30.0f;
 		//gi.cprintf(other, PRINT_HIGH, "Strength: %.1f\n", other->client->strength);
 		return true;
 	}
@@ -1181,8 +1181,8 @@ qboolean Pickup_Jump_Perk(edict_t* ent, edict_t* other)
 
 	if (ent->classname && strcmp(ent->classname, "item_perk_jump") == 0)
 	{
-		other->client->force_strength = 2.0f;
-		other->client->force_strength_time = level.time + 30.0f;
+		other->client->max_jump = 2.0f;
+		other->client->max_jump_time = level.time + 30.0f;
 		//gi.cprintf(other, PRINT_HIGH, "Strength: %.1f\n", other->client->strength);
 		return true;
 	}
