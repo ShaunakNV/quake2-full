@@ -317,18 +317,23 @@ void HelpComputer (edict_t *ent)
 	Com_sprintf (string, sizeof(string),
 		"xv 32 yv 8 picn help "			// background
 		"xv 202 yv 12 string2 \"%s\" "		// skill
-		"xv 0 yv 24 cstring2 \"%s\" "		// level name
-		"xv 0 yv 54 cstring2 \"%s\" "		// help 1
-		"xv 0 yv 110 cstring2 \"%s\" "		// help 2
-		"xv 50 yv 164 string2 \" kills     goals    secrets\" "
-		"xv 50 yv 172 string2 \"%3i/%3i     %i/%i       %i/%i\" ", 
-		sk,
-		level.level_name,
-		game.helpmessage1,
-		game.helpmessage2,
-		level.killed_monsters, level.total_monsters, 
-		level.found_goals, level.total_goals,
-		level.found_secrets, level.total_secrets);
+		"xv 0 yv 24 cstring2 \"i - initialize\" "
+		"xv 0 yv 34 cstring2 \"1 - katana\" "
+		"xv 0 yv 44 cstring2 \"2 - spear\" "
+		"xv 0 yv 54 cstring2 \"3 - mace\" "	
+		"xv 0 yv 64 cstring2 \"4 - knife\" "
+		"xv 0 yv 74 cstring2 \"5 - weaponbreaker\" "
+		"xv 0 yv 84 cstring2 \"space+space - double jump\" "
+		"xv 0 yv 94 cstring2 \"space+c - slam\" "
+		"xv 0 yv 104 cstring2 \"e - dash\" "
+		"xv 0 yv 114 cstring2 \"q - flash\" "
+		"xv 0 yv 124 cstring2 \"f - life steal\" "
+		"xv 0 yv 134 cstring2 \"g - push\" "
+		"xv 0 yv 144 cstring2 \"h - pull\" "
+		"xv 0 yv 154 cstring2 \"j - freeze\" "
+		"xv 0 yv 164 cstring2 \"k - manipulate\" "
+		"xv 0 yv 174 cstring2 \"kill enemies to get perks\" "
+		,sk);
 
 	gi.WriteByte (svc_layout);
 	gi.WriteString (string);
