@@ -1117,7 +1117,7 @@ void Cmd_Life_Steal_f(edict_t* ent) {
 
 	if (tr.fraction < 1.0f && tr.ent && tr.ent != ent && tr.ent != g_edicts && tr.ent->takedamage) {
 		T_Damage(tr.ent, ent, ent, angles, tr.endpos, tr.plane.normal, 1, 0, 0, MOD_HIT);
-		heal = (100 > (ent->health + 5) ? 100 : (ent->health + 5));
+		heal = (100 < (ent->health + 5) ? 100 : (ent->health + 5));
 		ent->health = heal;
 		gi.cprintf(ent, PRINT_HIGH, "Life Stolen\n");
 	}

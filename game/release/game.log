@@ -1,4 +1,28 @@
 ﻿C:\Program Files\Microsoft Visual Studio\18\Insiders\MSBuild\Microsoft\VC\v160\Microsoft.CppBuild.targets(499,5): warning MSB8004: Output Directory does not end with a trailing slash.  This build instance will add the slash as it is required to allow proper evaluation of the Output Directory.
+  g_cmds.c
+C:\Users\Shaun\Git\quake2-full\game\g_cmds.c(34,8): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Shaun\Git\quake2-full\game\g_cmds.c(57,9): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Shaun\Git\quake2-full\game\g_cmds.c(58,9): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Shaun\Git\quake2-full\game\g_cmds.c(722,11): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Shaun\Git\quake2-full\game\g_cmds.c(725,10): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Shaun\Git\quake2-full\game\g_cmds.c(808,10): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Shaun\Git\quake2-full\game\g_cmds.c(809,10): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Shaun\Git\quake2-full\game\g_cmds.c(810,10): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Shaun\Git\quake2-full\game\g_cmds.c(821,9): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Shaun\Git\quake2-full\game\g_cmds.c(828,8): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Shaun\Git\quake2-full\game\g_cmds.c(875,13): warning C4459: declaration of 'st' hides global declaration
+C:\Users\Shaun\Git\quake2-full\game\g_local.h(456,21): message : see declaration of 'st'
+C:\Users\Shaun\Git\quake2-full\game\g_cmds.c(897,9): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Shaun\Git\quake2-full\game\g_cmds.c(885,3): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Shaun\Git\quake2-full\game\g_cmds.c(893,4): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Shaun\Git\quake2-full\game\g_cmds.c(951,9): warning C4101: 'target': unreferenced local variable
+C:\Users\Shaun\Git\quake2-full\game\g_cmds.c(1050,9): warning C4101: 'target': unreferenced local variable
+C:\Users\Shaun\Git\quake2-full\game\g_cmds.c(1080,9): warning C4101: 'target': unreferenced local variable
+C:\Users\Shaun\Git\quake2-full\game\g_cmds.c(1104,9): warning C4101: 'target': unreferenced local variable
+C:\Users\Shaun\Git\quake2-full\game\g_cmds.c(1131,9): warning C4101: 'target': unreferenced local variable
+C:\Users\Shaun\Git\quake2-full\game\g_cmds.c(1158,9): warning C4101: 'target': unreferenced local variable
+C:\Users\Shaun\Git\quake2-full\game\g_cmds.c(1184,9): warning C4101: 'target': unreferenced local variable
+C:\Users\Shaun\Git\quake2-full\game\g_cmds.c(1208,9): warning C4101: 'target': unreferenced local variable
   p_client.c
 C:\Users\Shaun\Git\quake2-full\game\p_client.c(70,42): warning C4100: 'self': unreferenced formal parameter
 C:\Users\Shaun\Git\quake2-full\game\p_client.c(179,66): warning C4100: 'damage': unreferenced formal parameter
@@ -17,5 +41,6 @@ C:\Users\Shaun\Git\quake2-full\game\p_client.c(1710,15): warning C4456: declarat
 C:\Users\Shaun\Git\quake2-full\game\p_client.c(1590,7): message : see declaration of 'i'
 C:\Users\Shaun\Git\quake2-full\game\p_client.c(1714,15): warning C4456: declaration of 'i' hides previous local declaration
 C:\Users\Shaun\Git\quake2-full\game\p_client.c(1590,7): message : see declaration of 'i'
+  Generating Code...
      Creating library .\..\release\gamex86.lib and object .\..\release\gamex86.exp
   game.vcxproj -> C:\Users\Shaun\Git\quake2-full\game\release\gamex86.dll
